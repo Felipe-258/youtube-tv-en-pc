@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  body { font: 14px system-ui, sans-serif; width: 300px; margin: 12px; color: #222; }
+  h1 { font-size: 16px; margin: 0 0 10px; }
+  label { display: block; margin: 10px 0 4px; font-weight: 600; }
+  input, select, textarea { width: 100%; box-sizing: border-box; padding: 6px; font: inherit; }
+  textarea { height: 70px; font-size: 11px; }
+  button { margin-top: 12px; width: 100%; padding: 8px; font: inherit; cursor: pointer; }
+  .hint { color: #666; font-size: 12px; margin-top: 8px; }
+  .hidden { display: none; }
+  #ok { color: #0a7a2f; font-size: 12px; margin-top: 6px; min-height: 1em; }
+</style>
+</head>
+<body>
+  <h1><img src="icons/icon32.png" width="20" style="vertical-align:-4px"> YouTube TV en PC</h1>
+
+  <label for="mode">Modo</label>
+  <select id="mode">
+    <option value="custom">Nombre personalizado</option>
+    <option value="manual">User-Agent manual</option>
+  </select>
+
+  <div id="customBox">
+    <label for="brand">Marca</label>
+    <input id="brand" maxlength="30">
+    <label for="model">Modelo</label>
+    <input id="model" maxlength="40">
+  </div>
+
+  <div id="manualBox" class="hidden">
+    <label for="manualUA">User-Agent</label>
+    <textarea id="manualUA"></textarea>
+  </div>
+
+  <button id="save">Guardar</button>
+  <div id="ok"></div>
+  <button id="open">Abrir YouTube TV</button>
+
+  <p class="hint">Después de cambiar el nombre: recargá youtube.com/tv y, en el teléfono, desvinculá y volvé a vincular para que aparezca el nombre nuevo.</p>
+
+  <script src="ua.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
