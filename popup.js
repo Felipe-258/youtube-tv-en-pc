@@ -10,6 +10,8 @@ chrome.storage.sync.get(TVR_DEFAULTS).then((cfg) => {
   $("brand").value = cfg.brand;
   $("model").value = cfg.model;
   $("manualUA").value = cfg.manualUA || tvrBuildUA(cfg);
+  $("quality").value = String(cfg.quality);
+  $("fullscreen").checked = !!cfg.fullscreen;
   toggle();
 });
 
@@ -20,11 +22,14 @@ $("save").addEventListener("click", async () => {
     mode: $("mode").value,
     brand: $("brand").value,
     model: $("model").value,
-    manualUA: $("manualUA").value
+    manualUA: $("manualUA").value,
+    quality: Number($("quality").value),
+    fullscreen: $("fullscreen").checked
   });
-  $("ok").textContent = "Guardado ✔ Recargá youtube.com/tv";
+  $("ok").textContent = "Guardado ✔ YouTube TV se recarga solo";
 });
 
 $("open").addEventListener("click", () => {
-  chrome.tabs.create({ url: "https://www.youtube.com/tv" });
+  chrome.runtime.sendMessage({ type: "openTV" });
+  window.close();
 });

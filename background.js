@@ -1,5 +1,8 @@
 importScripts("ua.js");
 
+const TV_URL = "https://www.youtube.com/tv";
+const TV_MATCH = ["*://www.youtube.com/tv*", "*://youtube.com/tv*"];
+
 async function apply() {
   const cfg = await chrome.storage.sync.get(TVR_DEFAULTS);
   const ua = tvrBuildUA(cfg);
@@ -26,6 +29,27 @@ async function apply() {
     }]
   });
 }
+
+// Abre YouTube TV (o reutiliza la pestaña si ya está abierta), en pantalla completa si corresponde.
+async function openTV() {
+  const { fullscreen } = await chrome.storage.sync.get(TVR_DEFAULTS);
+  const tabs = await chrome.tabs.query({ url: TV_MATCH });
+
+  if (tabs.length) {
+    const tab = tabs[0];
+    await chrome.tabs.update(tab.id, { active: true });
+    const win = await chrome.windows.get(tab.windowId);
+    await chrome.windows.update(tab.windowId, fullscreen ? { focused: true, state: "fullscreen" } : { focused: true });
+    // Si cambió el tamaño de la ventana, recargar para que YouTube detecte la resolución nueva.
+    if (fullscreen && win.state !== "fullscreen") setTimeout(() => chrome.tabs.reload(tab.id), 800);
+    return;
+  }
+  await chrome.windows.create({ url: TV_URL, focused: true, state: fullscreen ? "fullscreen" : "maximized" });
+}
+
+chrome.runtime.onMessage.addListener((msg) => {
+  if (msg && msg.type === "openTV") openTV();
+});
 
 chrome.runtime.onInstalled.addListener(apply);
 chrome.runtime.onStartup.addListener(apply);

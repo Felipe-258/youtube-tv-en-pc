@@ -11,6 +11,8 @@
   button { margin-top: 12px; width: 100%; padding: 8px; font: inherit; cursor: pointer; }
   .hint { color: #666; font-size: 12px; margin-top: 8px; }
   .hidden { display: none; }
+  label.check { display: flex; align-items: center; gap: 6px; font-weight: 400; margin-top: 12px; }
+  label.check input { width: auto; }
   #ok { color: #0a7a2f; font-size: 12px; margin-top: 6px; min-height: 1em; }
 </style>
 </head>
@@ -34,6 +36,18 @@
     <label for="manualUA">User-Agent</label>
     <textarea id="manualUA"></textarea>
   </div>
+
+  <label for="quality">Calidad por defecto</label>
+  <select id="quality">
+    <option value="0">Automática</option>
+    <option value="2160">2160p (4K)</option>
+    <option value="1440">1440p</option>
+    <option value="1080">1080p</option>
+    <option value="720">720p</option>
+    <option value="480">480p</option>
+  </select>
+
+  <label class="check"><input type="checkbox" id="fullscreen"> Abrir en pantalla completa</label>
 
   <button id="save">Guardar</button>
   <div id="ok"></div>

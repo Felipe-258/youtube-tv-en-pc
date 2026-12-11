@@ -3,7 +3,9 @@ const TVR_DEFAULTS = {
   mode: "custom",          // "custom" | "manual"
   brand: "MiCasa",
   model: "PC de la tele",
-  manualUA: ""
+  manualUA: "",
+  quality: 1080,           // calidad por defecto: 0 = automática
+  fullscreen: true         // abrir YouTube TV en pantalla completa
 };
 
 function tvrClean(s, fallback) {
